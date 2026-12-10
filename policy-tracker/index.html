@@ -266,16 +266,16 @@
       <nav>
         <a href="https://powerapps.pages.dev/">Guide library</a>
         <a href="#list">Step 1 - Stand-down list</a>
-        <a href="#formulas">Step 2 - App.Formulas</a>
-        <a href="#onstart">Step 3 - App.OnStart</a>
-        <a href="#viewitem">Step 4 - ViewItem</a>
-        <a href="#startscreen">Step 5 - StartScreen</a>
-        <a href="#main">Step 6 - Main</a>
-        <a href="#overview">Step 7 - Overview</a>
-        <a href="#historic">Step 8 - Historic</a>
-        <a href="#newsletterpack">Step 9 - NewsletterPack</a>
-        <a href="#test">Step 10 - Test</a>
-        <a href="#flow">Step 11 - Approval alert flow</a>
+        <a href="#flow">Step 2 - Approval alert flow</a>
+        <a href="#formulas">Step 3 - App.Formulas</a>
+        <a href="#onstart">Step 4 - App.OnStart</a>
+        <a href="#viewitem">Step 5 - ViewItem</a>
+        <a href="#startscreen">Step 6 - StartScreen</a>
+        <a href="#main">Step 7 - Main</a>
+        <a href="#overview">Step 8 - Overview</a>
+        <a href="#historic">Step 9 - Historic</a>
+        <a href="#newsletterpack">Step 10 - NewsletterPack</a>
+        <a href="#test">Step 11 - Test</a>
         <a href="#vault">Step 12 - Save to the Vault</a>
         <a href="#howto">Setting a stand-down</a>
         <a href="https://policy-tracker.pages.dev/yaml.html" style="font-weight:800;">Screen YAML Vault</a>
@@ -287,28 +287,28 @@
       <div class="topline">
         <span class="pill">Power Apps canvas app</span>
         <span class="pill">Live data: SharePoint</span>
-        <span class="pill">v1.3 &middot; 10/12/2026 10:10 GMT</span>
+        <span class="pill">v1.4 &middot; 10/12/2026 10:55 GMT</span>
       </div>
       <h1>Policy Tracker</h1>
       <p class="lead">Steps and code for the Policy Tracker app. The code on this page is your live app as saved in the Screen YAML Vault on 25/11/2026, plus the changes marked <strong>Changed</strong>.</p>
-      <div class="callout warn"><strong>Update 10/12/2026:</strong> new <strong>approval alert flow</strong> (Step 11). When the boss sets Approved For Release By and saves, you get a Teams message. It is a Power Automate import package, and it needs one new Yes/No column on the list. Nothing changes in the app. Not yet tested in your tenant.</div>
-      <div class="callout warn"><strong>Update 25/11/2026:</strong> stand-down periods added. You set a start and end date in a SharePoint list and nobody can plan a release on any Thursday in between (both dates included). It changes App.Formulas, App.OnStart and ViewItem (Steps 2 to 4). Nothing else in the app changes.</div>
-      <div class="callout warn"><strong>Update 25/11/2026:</strong> the <strong>Newsletter Title and Audience required</strong> rule is now in the ViewItem paste (Step 4). It had been prepared earlier but your live app did not have it yet.</div>
+      <div class="callout warn"><strong>Update 10/12/2026:</strong> new <strong>approval alert</strong> (Step 2). The moment someone saves an item and its Approved For Release By changes to XO, ACOS, DCOMD or D Commander, the app starts a Power Automate flow and you get a Teams message straight away. It needs a small flow import and one added line of logic in App.Formulas and ViewItem (Steps 3 and 5). No new list column. Not yet tested in your tenant.</div>
+      <div class="callout warn"><strong>Update 25/11/2026:</strong> stand-down periods added. You set a start and end date in a SharePoint list and nobody can plan a release on any Thursday in between (both dates included). It changes App.Formulas, App.OnStart and ViewItem (Steps 3 to 5). Nothing else in the app changes.</div>
+      <div class="callout warn"><strong>Update 25/11/2026:</strong> the <strong>Newsletter Title and Audience required</strong> rule is now in the ViewItem paste (Step 5). It had been prepared earlier but your live app did not have it yet.</div>
       <div class="callout warn"><strong>Guide rebuilt 25/11/2026:</strong> the old Fix 1 to 10 list has been cleared out because all of it is live and running. From now on this page holds the complete current code for the app, with a date on every block.</div>
 
       <div class="replace-all">
         <h2>What is in this build</h2>
-        <p>Work down the page and tick each step off. Copy works without opening the code. Steps 1 to 4 are the ones to do. Steps 5 to 9 are your current screens, kept here so the page always has the whole app with dates. <strong>You only need to paste them if you are rebuilding a screen.</strong></p>
+        <p>Work down the page and tick each step off. Copy works without opening the code. Steps 1 to 5 are the ones to do. Steps 6 to 10 are your current screens, kept here so the page always has the whole app with dates. <strong>You only need to paste them if you are rebuilding a screen.</strong></p>
         <table class="t"><tr><th>Item</th><th>Status</th><th>What</th><th>Last updated</th></tr>
-<tr><td><span class="kb">App.Formulas</span></td><td>Changed</td><td>Three new functions for stand-down periods</td><td>25/11/2026 13:28 GMT</td></tr>
+<tr><td><span class="kb">App.Formulas</span></td><td>Changed</td><td>Three new functions for stand-down periods, plus a one-line approval helper</td><td>10/12/2026 10:55 GMT</td></tr>
 <tr><td><span class="kb">App.OnStart</span></td><td>Changed</td><td>One new line at the end</td><td>25/11/2026 13:28 GMT</td></tr>
-<tr><td><span class="kb">ViewItem</span></td><td>Changed</td><td>Stand-down periods, plus Newsletter Title and Audience required</td><td>25/11/2026 13:28 GMT</td></tr>
+<tr><td><span class="kb">ViewItem</span></td><td>Changed</td><td>Stand-down periods, Newsletter Title and Audience required, plus the approval alert call</td><td>10/12/2026 10:55 GMT</td></tr>
 <tr><td><span class="kb">StartScreen</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:14 GMT</td></tr>
 <tr><td><span class="kb">Main</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:14 GMT</td></tr>
 <tr><td><span class="kb">Overview</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:15 GMT</td></tr>
 <tr><td><span class="kb">Historic</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:15 GMT</td></tr>
 <tr><td><span class="kb">NewsletterPack</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:15 GMT</td></tr>
-<tr><td><span class="kb">Approval alert flow</span></td><td>New</td><td>Power Automate import package: Teams message to you when an item is approved for release (Step 11, new AlertSent column, no app change)</td><td>10/12/2026 10:10 GMT</td></tr>
+<tr><td><span class="kb">Approval alert flow</span></td><td>New</td><td>Power Automate import package and one click in Studio to add it (Step 2). Called by the app on save.</td><td>10/12/2026 10:55 GMT</td></tr>
 </table>
         <p><strong>Before you start:</strong> open the app's Details page in make.powerapps.com, go to the Versions tab and note the latest version number, so you can restore it if anything misbehaves.</p>
       </div>
@@ -327,18 +327,47 @@
         </div>
       </section>
 
+      <section id="flow">
+        <h2><span class="step">2</span>Approval alert (Teams message the moment it is approved) <label class="done"><input type="checkbox" data-step="flow"> Done</label></h2>
+        <p>When someone saves an item and <strong>Approved For Release By</strong> has just changed to XO, ACOS, DCOMD or D Commander, the app calls a Power Automate flow <strong>that instant</strong>, and the flow sends <strong>you</strong>, and only you, a Teams message from the Flow bot. There is no schedule and no waiting. Nothing is checked every few minutes. The flow is a small import package, like your other flows: <span class="kb">PolicyTracker_ApprovalAlert_AppTriggered_flow_import.zip</span>, saved in <span class="kb">C:\Users\Phaderon\Projects\policy-tracker\flows\</span>. Your email address is already set inside that file and is not on this page.</p>
+        <div class="callout">
+          <strong>When it fires.</strong> Only when a save <em>changes</em> the approval from something else to one of those four. It does not fire on later saves of the same item, or when the value moves from one approver to another. If someone sets it back to Not Yet Approved and approves it again, you get a new alert. It only fires for saves made <strong>in the app</strong>. A change made directly in SharePoint does not trigger it. Saving is not slowed down, because the app does not wait for the flow.
+        </div>
+        <div class="callout warn">
+          <strong>Not yet imported in your tenant.</strong> I built this package by hand, copying the trigger and action layout from your confirmed-working Library Manager package, and checked it against that package. That proves it is consistent, not that it imports or runs. The Power Apps trigger is the same proven kind as your other flows. The part with no precedent is the <strong>Teams step</strong> and its connection. That is why step c below tests the flow on its own before the app is involved. If anything complains, send me the exact error text and I will fix the package.
+        </div>
+        <h3>Do these four things now, before pasting Steps 3 to 5</h3>
+        <ol type="a">
+          <li><strong>Import.</strong> Go to <span class="kb">make.powerautomate.com</span> &rarr; <strong>My flows</strong> &rarr; <strong>Import</strong> &rarr; <strong>Import Package (Legacy)</strong>, and upload the ZIP. Under <strong>Review Package Content</strong> the flow should say <strong>Create as new</strong>. Click the <strong>Microsoft Teams</strong> connection line, choose <strong>Select during import</strong>, and pick your own Teams connection (create one if it is not listed). Click <strong>Import</strong>. Do not rename the flow: the app calls it as <span class="kb">PolicyTrackerApprovalAlert</span>.</li>
+          <li><strong>Turn it on.</strong> Open the flow. Check the Teams step has no red warning. Make sure the flow is <strong>On</strong>. In the flow's details, <strong>Run only users</strong> &rarr; Edit: the Microsoft Teams connection should read <strong>Use this connection (your name)</strong>, so the flow posts with your Teams account whoever saves the item.</li>
+          <li><strong>Test the flow on its own.</strong> Click <strong>Test</strong> &rarr; <strong>Manually</strong> &rarr; <strong>Test</strong>, type any made-up text into the five boxes (for example Item ID <span class="kb">1</span>, Title <span class="kb">TEST</span>, Approved by <span class="kb">XO</span>, Release date <span class="kb">17/12/2026</span>, Saved by <span class="kb">Test</span>) and run it. A Teams message should arrive from the Flow bot within seconds. <strong>Do not carry on until it does.</strong></li>
+          <li><strong>Add it to the app.</strong> In Power Apps Studio, open the <strong>Power Automate</strong> icon in the left bar &rarr; <strong>Add flow</strong> &rarr; choose <span class="kb">PolicyTrackerApprovalAlert</span>. It now appears in the Data panel. That one click is all the app needs.</li>
+        </ol>
+        <div class="callout">
+          <strong>Who can trigger it.</strong> Anyone who saves items must be allowed to run the flow. If someone else (for example your boss) saves an approval and sees <em>"Saved, but the approval alert could not be sent"</em>, open the flow &rarr; <strong>Run only users</strong> (or Share) and add the app's users. The flow sends the message with your connection, so they need no Teams access.
+        </div>
+        <h3>If it does not work</h3>
+        <ul>
+          <li><strong>The import or the flow save fails:</strong> copy the exact error and send it to me.</li>
+          <li><strong>Step c gives no message, or the Teams step has a red warning:</strong> delete the Teams step and add <strong>Microsoft Teams: Post message in a chat or channel</strong> by hand (Post as Flow bot, Post in Chat with Flow bot, Recipient your email, Message: the title, approver, release date and who saved it from the trigger boxes). Then tell me what the import did so I can correct the package.</li>
+          <li><strong>The flow works in step c but nothing arrives from the app:</strong> check the flow's <strong>Run history</strong>. If there is no run at all, the app did not call it: confirm Steps 3 to 5 were pasted and the flow was added in step d.</li>
+          <li><strong>You get a Teams message but the date is wrong:</strong> tell me what it shows and I will adjust it.</li>
+          <li><strong>Teams is blocked or the Flow bot chat never appears:</strong> your organisation may restrict the Teams connector. Tell me and I will rebuild it to send an Outlook email to you instead.</li>
+        </ul>
+      </section>
+
       <section id="formulas">
-        <h2><span class="step">2</span>App.Formulas <label class="done"><input type="checkbox" data-step="formulas"> Done</label></h2>
+        <h2><span class="step">3</span>App.Formulas <label class="done"><input type="checkbox" data-step="formulas"> Done</label></h2>
         <p>Select <strong>App</strong> &rarr; <span class="kb">Formulas</span>, replace everything, paste. Three new functions sit just above <span class="kb">RefreshNewsletterPack</span>: <span class="kb">StandDownReason</span>, <span class="kb">FirstOpenThursday</span> and <span class="kb">LoadStandDown</span>. Everything else is as it is in Studio today.</p>
         <div class="code-card">
           <div class="code-toolbar">
             <div class="code-meta">
               <span>App - Formulas</span>
-              <span class="code-stamp" data-updated="2026-11-25T13:28:20Z">v2 &middot; 25/11/2026 13:28 GMT <span class="code-age"></span></span><span class="code-stamp">Replace all of it &mdash; changed</span>
+              <span class="code-stamp" data-updated="2026-12-10T10:55:50Z">v3 &middot; 10/12/2026 10:55 GMT <span class="code-age"></span></span><span class="code-stamp">Replace all of it &mdash; changed</span>
             </div>
             <button data-copy="pt-formulas" data-crlf="false" type="button">Copy</button>
           </div>
-          <details class="code"><summary>Show the code (239 lines)</summary>
+          <details class="code"><summary>Show the code (242 lines)</summary>
 <pre id="pt-formulas">GetFileExt(LinkUrl: Text): Text = With(
     {FileParamStart: Find("file=", LinkUrl, 1)},
     With(
@@ -415,6 +444,9 @@ RefreshActiveCache(): Boolean = {
 NextThursday(WeeksAhead: Number): Date = With(
     {_d: DateAdd(Today(), Mod(5 - Weekday(Today()) + 7, 7) + (WeeksAhead - 1) * 7, "Days")},
     Date(Year(_d), Month(_d), Day(_d))
+);
+IsReleaseApprover(v: Text): Boolean = (
+    v = "XO" || v = "ACOS" || v = "DCOMD" || v = "D Commander"
 );
 StandDownReason(d: DateTime): Text = If(
     IsBlank(d),
@@ -584,7 +616,7 @@ CleanDocumentUrl(RawUrl: Text): Text = With(
       </section>
 
       <section id="onstart">
-        <h2><span class="step">3</span>App.OnStart <label class="done"><input type="checkbox" data-step="onstart"> Done</label></h2>
+        <h2><span class="step">4</span>App.OnStart <label class="done"><input type="checkbox" data-step="onstart"> Done</label></h2>
         <p>Select <strong>App</strong> &rarr; <span class="kb">OnStart</span>, replace everything, paste. One new line at the very end: <span class="kb">LoadStandDown()</span>.</p>
         <div class="code-card">
           <div class="code-toolbar">
@@ -727,7 +759,7 @@ LoadStandDown()</pre>
       </section>
 
       <section id="viewitem">
-        <h2><span class="step">4</span>ViewItem <label class="done"><input type="checkbox" data-step="viewitem"> Done</label></h2>
+        <h2><span class="step">5</span>ViewItem <label class="done"><input type="checkbox" data-step="viewitem"> Done</label></h2>
         <p>In the Tree view delete the <span class="kb">ViewItem</span> screen, add a blank screen named exactly <span class="kb">ViewItem</span>, then paste. Other screens will show red errors for a moment where they navigate to ViewItem. They clear as soon as the new ViewItem is in. The paste is long (about 3,700 lines), so give it a moment.</p>
         <div class="callout">
           <strong>What changed on this screen:</strong>
@@ -737,6 +769,7 @@ LoadStandDown()</pre>
             <li>High Priority does <strong>not</strong> override a stand-down. It is a hard lock.</li>
             <li>In the <strong>Duplicate</strong> dialog, stand-down Thursdays are simply left out of the list.</li>
             <li>A new item no longer starts on a stand-down Thursday. It starts on the first Thursday that is open.</li>
+            <li><strong>Approval alert.</strong> After a successful save, if Approved For Release By has just changed to XO, ACOS, DCOMD or D Commander, the screen calls <span class="kb">PolicyTrackerApprovalAlert</span> (Step 2) with the item title, approver, release date and who saved it. Do Step 2 first, because this paste refers to that flow.</li>
             <li><strong>Newsletter Title and Audience are now required.</strong> Save, Save &amp; Close and Add Document Link are greyed out until both are filled in, and an amber banner under the top bar says which one is missing. Items ticked <em>External consultation required</em> or <em>Published</em> are exempt.</li>
           </ul>
         </div>
@@ -744,11 +777,11 @@ LoadStandDown()</pre>
           <div class="code-toolbar">
             <div class="code-meta">
               <span>Screen - ViewItem</span>
-              <span class="code-stamp" data-updated="2026-11-25T13:28:20Z">v2 &middot; 25/11/2026 13:28 GMT <span class="code-age"></span></span><span class="code-stamp">Replace all of it &mdash; changed</span>
+              <span class="code-stamp" data-updated="2026-12-10T10:55:50Z">v3 &middot; 10/12/2026 10:55 GMT <span class="code-age"></span></span><span class="code-stamp">Replace all of it &mdash; changed</span>
             </div>
             <button data-copy="pt-viewitem" data-crlf="true" type="button">Copy</button>
           </div>
-          <details class="code"><summary>Show the code (3759 lines)</summary>
+          <details class="code"><summary>Show the code (3801 lines)</summary>
 <pre id="pt-viewitem">Screens:
   ViewItem:
     Properties:
@@ -1026,6 +1059,20 @@ LoadStandDown()</pre>
                                   );
                                   If(
                                       IsEmpty(Errors('Policy Proof Tracker')),
+                                      If(
+                                          !IsReleaseApprover(Coalesce(varSelectedRelease.'Approved For Release By'.Value, "")) &amp;&amp;
+                                          IsReleaseApprover(Coalesce(varSavedRecord.'Approved For Release By'.Value, "")),
+                                          IfError(
+                                              PolicyTrackerApprovalAlert.Run(
+                                                  Text(varSavedRecord.ID),
+                                                  Coalesce(varSavedRecord.Title, ""),
+                                                  varSavedRecord.'Approved For Release By'.Value,
+                                                  Text(varSavedRecord.'Planned Publish Date', "dd/mm/yyyy"),
+                                                  Coalesce(User().FullName, "")
+                                              ),
+                                              Notify("Saved, but the approval alert could not be sent.", NotificationType.Warning)
+                                          )
+                                      );
                                       Set(varSelectedRelease, varSavedRecord);
                                       Set(varSelectedItem, varSavedRecord);
                                       Set(varSelectPolicy, "Filled");
@@ -1125,6 +1172,20 @@ LoadStandDown()</pre>
                                   );
                                   If(
                                       IsEmpty(Errors('Policy Proof Tracker')),
+                                      If(
+                                          !IsReleaseApprover(Coalesce(varSelectedRelease.'Approved For Release By'.Value, "")) &amp;&amp;
+                                          IsReleaseApprover(Coalesce(varSavedRecord.'Approved For Release By'.Value, "")),
+                                          IfError(
+                                              PolicyTrackerApprovalAlert.Run(
+                                                  Text(varSavedRecord.ID),
+                                                  Coalesce(varSavedRecord.Title, ""),
+                                                  varSavedRecord.'Approved For Release By'.Value,
+                                                  Text(varSavedRecord.'Planned Publish Date', "dd/mm/yyyy"),
+                                                  Coalesce(User().FullName, "")
+                                              ),
+                                              Notify("Saved, but the approval alert could not be sent.", NotificationType.Warning)
+                                          )
+                                      );
                                       Set(varSelectedRelease, varSavedRecord);
                                       Set(varSelectedItem, varSavedRecord);
                                       Set(varSelectPolicy, "Filled");
@@ -2845,6 +2906,20 @@ LoadStandDown()</pre>
                                                   );
                                                   If(
                                                       IsEmpty(Errors('Policy Proof Tracker')),
+                                                      If(
+                                                          !IsReleaseApprover(Coalesce(varSelectedRelease.'Approved For Release By'.Value, "")) &amp;&amp;
+                                                          IsReleaseApprover(Coalesce(varSavedRecord.'Approved For Release By'.Value, "")),
+                                                          IfError(
+                                                              PolicyTrackerApprovalAlert.Run(
+                                                                  Text(varSavedRecord.ID),
+                                                                  Coalesce(varSavedRecord.Title, ""),
+                                                                  varSavedRecord.'Approved For Release By'.Value,
+                                                                  Text(varSavedRecord.'Planned Publish Date', "dd/mm/yyyy"),
+                                                                  Coalesce(User().FullName, "")
+                                                              ),
+                                                              Notify("Saved, but the approval alert could not be sent.", NotificationType.Warning)
+                                                          )
+                                                      );
                                                       Set(varSelectedRelease, varSavedRecord);
                                                       Set(varSelectedItem, varSavedRecord);
                                                       Set(varSelectPolicy, "Filled");
@@ -4514,7 +4589,7 @@ LoadStandDown()</pre>
       </section>
 
       <section id="startscreen">
-        <h2><span class="step">5</span>StartScreen <label class="done"><input type="checkbox" data-step="startscreen"> Done</label></h2>
+        <h2><span class="step">6</span>StartScreen <label class="done"><input type="checkbox" data-step="startscreen"> Done</label></h2>
         <p><strong>No change.</strong> Current live code, kept for reference. Only paste if you are rebuilding this screen: add a blank screen named exactly <span class="kb">StartScreen</span>, then paste.</p>
         <div class="code-card">
           <div class="code-toolbar">
@@ -4589,7 +4664,7 @@ LoadStandDown()</pre>
       </section>
 
       <section id="main">
-        <h2><span class="step">6</span>Main <label class="done"><input type="checkbox" data-step="main"> Done</label></h2>
+        <h2><span class="step">7</span>Main <label class="done"><input type="checkbox" data-step="main"> Done</label></h2>
         <p><strong>No change.</strong> Current live code, kept for reference. Only paste if you are rebuilding this screen: add a blank screen named exactly <span class="kb">Main</span>, then paste.</p>
         <div class="code-card">
           <div class="code-toolbar">
@@ -7293,7 +7368,7 @@ LoadStandDown()</pre>
       </section>
 
       <section id="overview">
-        <h2><span class="step">7</span>Overview <label class="done"><input type="checkbox" data-step="overview"> Done</label></h2>
+        <h2><span class="step">8</span>Overview <label class="done"><input type="checkbox" data-step="overview"> Done</label></h2>
         <p><strong>No change.</strong> Current live code, kept for reference. Only paste if you are rebuilding this screen: add a blank screen named exactly <span class="kb">Overview</span>, then paste.</p>
         <div class="code-card">
           <div class="code-toolbar">
@@ -8121,7 +8196,7 @@ LoadStandDown()</pre>
       </section>
 
       <section id="historic">
-        <h2><span class="step">8</span>Historic <label class="done"><input type="checkbox" data-step="historic"> Done</label></h2>
+        <h2><span class="step">9</span>Historic <label class="done"><input type="checkbox" data-step="historic"> Done</label></h2>
         <p><strong>No change.</strong> Current live code, kept for reference. Only paste if you are rebuilding this screen: add a blank screen named exactly <span class="kb">Historic</span>, then paste.</p>
         <div class="code-card">
           <div class="code-toolbar">
@@ -8496,7 +8571,7 @@ LoadStandDown()</pre>
       </section>
 
       <section id="newsletterpack">
-        <h2><span class="step">9</span>NewsletterPack <label class="done"><input type="checkbox" data-step="newsletterpack"> Done</label></h2>
+        <h2><span class="step">10</span>NewsletterPack <label class="done"><input type="checkbox" data-step="newsletterpack"> Done</label></h2>
         <p><strong>No change.</strong> Current live code, kept for reference. Only paste if you are rebuilding this screen: add a blank screen named exactly <span class="kb">NewsletterPack</span>, then paste. The Thursday batch buttons here are not affected by a stand-down.</p>
         <div class="code-card">
           <div class="code-toolbar">
@@ -9127,7 +9202,7 @@ LoadStandDown()</pre>
       </section>
 
       <section id="test">
-        <h2><span class="step">10</span>Test</h2>
+        <h2><span class="step">11</span>Test</h2>
         <ul class="ticks">
           <li><label><input type="checkbox" data-step="t1"> In the list, add a test row: Title <span class="kb">TEST stand down</span>, StartDate the Thursday three weeks away, EndDate the Thursday after it, Active Yes. Reopen the app.</label></li>
           <li><label><input type="checkbox" data-step="t2"> New item &rarr; the date field &rarr; <strong>Pick a Thursday</strong>: those two Thursdays are grey with a <strong>STAND DOWN - TEST STAND DOWN</strong> tag. Tapping one shows a warning and nothing changes. The Thursdays either side can still be chosen.</label></li>
@@ -9138,92 +9213,12 @@ LoadStandDown()</pre>
           <li><label><input type="checkbox" data-step="t7"> Set the test row to Active No (or delete it), reopen an item: every Thursday is selectable again.</label></li>
           <li><label><input type="checkbox" data-step="t8"> Delete the test row before you finish.</label></li>
           <li><label><input type="checkbox" data-step="t9"> New item: an amber banner shows under the top bar and Save, Save &amp; Close and Add Document Link are grey. Fill in only the Newsletter Title and the banner now says just Audience. Fill in both and the banner goes and the buttons turn on. Tick <strong>External consultation required</strong> and both the banner and the lock go away.</label></li>
+          <li><label><input type="checkbox" data-step="t10"> <strong>Approval alert.</strong> Create an item called <span class="kb">TEST alert - delete me</span> for a Thursday well in the future, and tick <strong>External consultation required</strong> so it can never reach the newsletter. Set Approved for Release to <strong>XO</strong> and save. A Teams message arrives from the Flow bot within a few seconds, with the title, approver, release date (DD/MM/YYYY) and who saved it.</label></li>
+          <li><label><input type="checkbox" data-step="t11"> Save the same item again without changing anything. No second message. Change XO to ACOS and save. Still no message.</label></li>
+          <li><label><input type="checkbox" data-step="t12"> Set it to <strong>Not Yet Approved</strong>, save (no message), then set it to XO and save again. A new message arrives.</label></li>
+          <li><label><input type="checkbox" data-step="t13"> Ask your boss, or another person who will approve items, to approve the test item from their own login. The message still arrives. If it does not, see "Who can trigger it" in Step 2.</label></li>
+          <li><label><input type="checkbox" data-step="t14"> Delete the test item.</label></li>
         </ul>
-      </section>
-
-      <section id="flow">
-        <h2><span class="step">11</span>Approval alert flow (Teams) <label class="done"><input type="checkbox" data-step="flow"> Done</label></h2>
-        <p>A Power Automate flow that sends <strong>you</strong>, and only you, a Teams message (from the Flow bot) when someone sets <strong>Approved For Release By</strong> to XO, ACOS, DCOMD or D Commander and saves. It does nothing else, and nothing changes in the app. It comes as an import package, like your other flows: <span class="kb">PolicyTracker_ApprovedAlert_flow_import.zip</span>, saved in <span class="kb">C:\Users\Phaderon\Projects\policy-tracker\flows\</span>. Your email address is already set inside that file and is not on this page.</p>
-        <div class="callout warn">
-          <strong>Not yet imported in your tenant.</strong> I built this package by hand, following the layout of your confirmed-working Library Manager package, and checked its structure against that package. That proves it is consistent, not that it imports or runs. Three parts have no precedent in your other packages, so they are the likely places for a hiccup: the <strong>5-minute schedule trigger</strong>, the <strong>Filter array</strong> step, and the <strong>Teams</strong> step. If the import or the first run complains, send me the exact error text and I will fix the package.
-        </div>
-        <div class="callout">
-          <strong>How it works.</strong> Every 5 minutes the flow reads the Policy Proof Tracker items changed in the last 24 hours. For each one that is set to XO, ACOS, DCOMD or D Commander and not yet marked <span class="kb">AlertSent</span>, it first ticks <span class="kb">AlertSent</span>, then sends your Teams message. Ticking first means a failure can never turn into a message every 5 minutes. Each approval alerts once. It does not alert again if the same item is saved later. If you set an item back to Not Yet Approved and approve it again, you will not get a second alert, because <span class="kb">AlertSent</span> stays ticked.
-        </div>
-        <h3>1. Add one column to the list</h3>
-        <p>In the Policy Proof Tracker list add a column: name exactly <span class="kb">AlertSent</span> (one word), type <strong>Yes/No</strong>, default <strong>No</strong>. Do not add it to the app. It is only for the flow.</p>
-        <h3>2. Check three things the package assumes</h3>
-        <ul class="ticks">
-          <li><label><input type="checkbox" data-step="f1"> <strong>Site.</strong> The list lives on <span class="kb">https://modgovuk.sharepoint.com/teams/1598</span>. Open the list: the address bar should start with that. If it does not, tell me the real site.</label></li>
-          <li><label><input type="checkbox" data-step="f2"> <strong>Column names.</strong> Paste this address into a browser tab where you are signed in to SharePoint: <span class="kb">https://modgovuk.sharepoint.com/teams/1598/_api/web/lists/getbytitle('Policy Proof Tracker')/fields?$filter=Hidden eq false and ReadOnlyField eq false&amp;$select=Title,InternalName&amp;$top=100</span>. Find the row for <strong>Approved For Release By</strong>: its InternalName should be <span class="kb">Approved_x0020_For_x0020_Release</span>. Find <strong>Planned Publish Date</strong>: it should be <span class="kb">PublishDate</span>. Those names come from the project's own docs, which may be out of date. If either differs, tell me what you see.</label></li>
-        </ul>
-        <h3>3. Import it</h3>
-        <ol>
-          <li>Go to <span class="kb">make.powerautomate.com</span> &rarr; <strong>My flows</strong> &rarr; <strong>Import</strong> &rarr; <strong>Import Package (Legacy)</strong>, and upload the ZIP.</li>
-          <li>Under <strong>Review Package Content</strong>, the flow should say <strong>Create as new</strong>. Click the <strong>SharePoint</strong> and <strong>Microsoft Teams</strong> connection lines, choose <strong>Select during import</strong>, and pick your own connections (create the Teams one if it is not listed). Then click <strong>Import</strong>.</li>
-          <li>Open the flow from the success message. Check no step has a red warning. Make sure it is <strong>On</strong>.</li>
-        </ol>
-        <h3>4. Test it</h3>
-        <ul class="ticks">
-          <li><label><input type="checkbox" data-step="f3"> <strong>First run warning:</strong> any item set to an approver in the last 24 hours that is not yet alerted will send you one message when the flow first runs. That is expected, not a fault.</label></li>
-          <li><label><input type="checkbox" data-step="f4"> In the app create an item called <span class="kb">TEST flow - delete me</span> planned for a Thursday well in the future, tick <strong>External consultation required</strong> (so it can never reach the newsletter), set Approved for Release to <strong>XO</strong>, and save.</label></li>
-          <li><label><input type="checkbox" data-step="f5"> Within about 5 minutes a Teams message arrives from the Flow bot with the title, approver, release date and who saved it. Check the date reads correctly (DD/MM/YYYY).</label></li>
-          <li><label><input type="checkbox" data-step="f6"> Save the item again. No second message arrives. In the list, <span class="kb">AlertSent</span> is now Yes for that item.</label></li>
-          <li><label><input type="checkbox" data-step="f7"> Delete the test item.</label></li>
-        </ul>
-        <h3>If it does not work</h3>
-        <ul>
-          <li><strong>The import or the flow save fails:</strong> copy the exact error and send it to me.</li>
-          <li><strong>A step has a red warning:</strong> if it is the Teams step, delete it and add <strong>Microsoft Teams: Post message in a chat or channel</strong> by hand: Post as Flow bot, Post in Chat with Flow bot, Recipient your email, and the message text from the fallback below.</li>
-          <li><strong>The first run fails with "field does not exist":</strong> a column name differs. Check step 2 and tell me what the fields address shows.</li>
-          <li><strong>No message:</strong> open the flow's <strong>Run history</strong>. A green run that did nothing means no item matched (check the approver value and that the item was saved in the last 24 hours, and that <span class="kb">AlertSent</span> is not already Yes). A red run shows which step failed.</li>
-          <li><strong>You get repeated messages:</strong> turn the flow off straight away. It means <span class="kb">AlertSent</span> is not being saved. Tell me and I will fix it.</li>
-          <li><strong>Teams is blocked or the Flow bot chat never appears:</strong> your organisation may restrict the Teams connector. Tell me and I will rebuild the package to send an Outlook email to you instead.</li>
-          <li><strong>You hear nothing:</strong> Teams only plays a sound or banner if its notifications are on and Teams is running.</li>
-        </ul>
-        <details class="ref">
-          <summary>Fallback: build it by hand in the designer instead</summary>
-          <p>Only use this if the import does not work. It uses a different method (it watches for the change directly instead of checking every 5 minutes), so it does <strong>not</strong> need the <span class="kb">AlertSent</span> column.</p>
-<h4>Build it by hand</h4>
-        <ol>
-          <li>Go to <span class="kb">make.powerautomate.com</span> &rarr; <strong>Create</strong> &rarr; <strong>Automated cloud flow</strong>. Name it <span class="kb">Policy Tracker - approved for release alert</span>. Choose the trigger <strong>SharePoint: When an item or a file is modified</strong> and create it.</li>
-          <li>On the trigger set <strong>Site Address</strong> to the SharePoint site that holds the Policy Tracker list, and <strong>List Name</strong> to <span class="kb">Policy Proof Tracker</span>.</li>
-          <li>Add the action <strong>SharePoint: Get changes for an item or a file (properties only)</strong>. Use the same Site Address and List Name. Set <strong>Id</strong> to the trigger's <span class="kb">ID</span> and <strong>Since</strong> to the trigger's <span class="kb">Trigger Window Start Token</span>.</li>
-          <li>Add a <strong>Condition</strong>. Build it as an AND group with two parts:
-            <ul>
-              <li>Row 1: <span class="kb">Has Column Changed: Approved For Release By</span> &nbsp;<strong>is equal to</strong>&nbsp; <span class="kb">true</span> (pick the field from the Dynamic content of the Get changes action).</li>
-              <li>Row 2: add a <strong>group</strong> set to <strong>OR</strong> with four rows. Each row is the trigger's <span class="kb">Approved For Release By Value</span> <strong>is equal to</strong> one of: <span class="kb">XO</span>, <span class="kb">ACOS</span>, <span class="kb">DCOMD</span>, <span class="kb">D Commander</span>.</li>
-            </ul>
-          </li>
-          <li>In the <strong>If yes</strong> branch add <strong>Microsoft Teams: Post message in a chat or channel</strong> and set:
-            <ul>
-              <li><strong>Post as:</strong> Flow bot</li>
-              <li><strong>Post in:</strong> Chat with Flow bot</li>
-              <li><strong>Recipient:</strong> your own work email address</li>
-              <li><strong>Message:</strong> the text below. Type the words, then insert each [bracketed] item from <strong>Dynamic content</strong>. For the date, use the <strong>Expression</strong> tab: type <span class="kb">formatDateTime(</span>, switch to Dynamic content and click <strong>Planned Publish Date</strong>, switch back and finish with <span class="kb">, 'dd/MM/yyyy')</span>, then OK.</li>
-            </ul>
-          </li>
-        </ol>
-        <div class="code-card">
-          <div class="code-toolbar">
-            <div class="code-meta">
-              <span>Teams message text</span>
-              <span class="code-stamp" data-updated="2026-12-10T10:00:50Z">v1 &middot; 10/12/2026 10:00 GMT <span class="code-age"></span></span><span class="code-stamp">New</span>
-            </div>
-            <button data-copy="pt-flow-msg" data-crlf="false" type="button">Copy</button>
-          </div>
-          <details class="code" open><summary>Show the text (5 lines)</summary>
-<pre id="pt-flow-msg">Approved for release: [Title]
-Approved by: [Approved For Release By Value]
-Release date: [Planned Publish Date, as dd/MM/yyyy]
-Saved by: [Modified By DisplayName]
-Open the item: [Link to item]</pre>
-          </details>
-        </div>
-        <ol start="6">
-          <li>Leave <strong>If no</strong> empty. Click <strong>Save</strong>.</li>
-        </ol>
-                </details>
       </section>
 
       <section id="vault">
