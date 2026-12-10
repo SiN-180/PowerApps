@@ -265,7 +265,6 @@
       <p>Paste, tick off, test.</p>
       <nav>
         <a href="https://powerapps.pages.dev/">Guide library</a>
-        <a href="#quickfix-thursday">Quick fix - Thursday gap (Main)</a>
         <a href="#list">Step 1 - Stand-down list</a>
         <a href="#flow">Step 2 - Approval alert flow</a>
         <a href="#formulas">Step 3 - App.Formulas</a>
@@ -288,11 +287,11 @@
       <div class="topline">
         <span class="pill">Power Apps canvas app</span>
         <span class="pill">Live data: SharePoint</span>
-        <span class="pill">v1.5 &middot; 10/12/2026 12:44 GMT</span>
+        <span class="pill">v1.6 &middot; 10/12/2026 12:50 GMT</span>
       </div>
       <h1>Policy Tracker</h1>
       <p class="lead">Steps and code for the Policy Tracker app. The code on this page is your live app as saved in the Screen YAML Vault on 25/11/2026, plus the changes marked <strong>Changed</strong>.</p>
-      <div class="callout warn"><strong>Update 10/12/2026:</strong> <strong>Quick fix</strong> for the Main screen. On Thursdays the fifth Thursday (for example 07/01/2027) fell between Due Next 4 Weeks and Future Releases and showed in neither. One small edit fixes it. See the Quick fix section below.</div>
+      <div class="callout warn"><strong>Update 10/12/2026:</strong> <strong>Due Next 4 Weeks</strong> now means the next four Thursdays (today counts if it is a Thursday). Before, on a Thursday the window reached a fifth Thursday that appeared in neither Due Next 4 Weeks nor Future Releases (for example 07/01/2027 on 10/12/2026). The 28-day window is now 27 days, in ten places across Main, App.Formulas and App.OnStart (Steps 3, 4 and 7). Replace all three together so the counts and lists agree.</div>
       <div class="callout warn"><strong>Update 10/12/2026:</strong> new <strong>approval alert</strong> (Step 2). The moment someone saves an item and its Approved For Release By changes to XO, ACOS, DCOMD or D Commander, the app starts a Power Automate flow and you get a Teams message straight away. It needs a small flow import and one added line of logic in App.Formulas and ViewItem (Steps 3 and 5). No new list column. Not yet tested in your tenant.</div>
       <div class="callout warn"><strong>Update 25/11/2026:</strong> stand-down periods added. You set a start and end date in a SharePoint list and nobody can plan a release on any Thursday in between (both dates included). It changes App.Formulas, App.OnStart and ViewItem (Steps 3 to 5). Nothing else in the app changes.</div>
       <div class="callout warn"><strong>Update 25/11/2026:</strong> the <strong>Newsletter Title and Audience required</strong> rule is now in the ViewItem paste (Step 5). It had been prepared earlier but your live app did not have it yet.</div>
@@ -300,13 +299,13 @@
 
       <div class="replace-all">
         <h2>What is in this build</h2>
-        <p>Work down the page and tick each step off. Copy works without opening the code. Steps 1 to 5 are the ones to do. Steps 6 to 10 are your current screens, kept here so the page always has the whole app with dates. <strong>You only need to paste them if you are rebuilding a screen.</strong></p>
+        <p>Work down the page and tick each step off. Copy works without opening the code. Steps 1 to 5 and 7 are the ones to do. Steps 6 and 8 to 10 are your current screens, kept here so the page always has the whole app with dates. <strong>You only need to paste them if you are rebuilding a screen.</strong></p>
         <table class="t"><tr><th>Item</th><th>Status</th><th>What</th><th>Last updated</th></tr>
-<tr><td><span class="kb">App.Formulas</span></td><td>Changed</td><td>Three new functions for stand-down periods, plus a one-line approval helper</td><td>10/12/2026 10:55 GMT</td></tr>
-<tr><td><span class="kb">App.OnStart</span></td><td>Changed</td><td>One new line at the end</td><td>25/11/2026 13:28 GMT</td></tr>
+<tr><td><span class="kb">App.Formulas</span></td><td>Changed</td><td>Three new functions for stand-down periods, a one-line approval helper, and the next-four-Thursdays window</td><td>10/12/2026 12:50 GMT</td></tr>
+<tr><td><span class="kb">App.OnStart</span></td><td>Changed</td><td>One new line at the end, plus the next-four-Thursdays window</td><td>10/12/2026 12:50 GMT</td></tr>
 <tr><td><span class="kb">ViewItem</span></td><td>Changed</td><td>Stand-down periods, Newsletter Title and Audience required, plus the approval alert call</td><td>10/12/2026 10:55 GMT</td></tr>
 <tr><td><span class="kb">StartScreen</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:14 GMT</td></tr>
-<tr><td><span class="kb">Main</span></td><td>Quick fix</td><td>Thursday gap: one edit to HeaderGallery.Items (Quick fix section). Step 7 block is the 25/11/2026 snapshot without it.</td><td>10/12/2026 12:44 GMT</td></tr>
+<tr><td><span class="kb">Main</span></td><td>Changed</td><td>Due Next 4 Weeks is now the next four Thursdays (window 27 days, eight places)</td><td>10/12/2026 12:50 GMT</td></tr>
 <tr><td><span class="kb">Overview</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:15 GMT</td></tr>
 <tr><td><span class="kb">Historic</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:15 GMT</td></tr>
 <tr><td><span class="kb">NewsletterPack</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:15 GMT</td></tr>
@@ -314,56 +313,6 @@
 </table>
         <p><strong>Before you start:</strong> open the app's Details page in make.powerapps.com, go to the Versions tab and note the latest version number, so you can restore it if anything misbehaves.</p>
       </div>
-
-      <section id="quickfix-thursday">
-        <h2>Quick fix: next Thursday missing from the Main screen <label class="done"><input type="checkbox" data-step="qf1"> Done</label></h2>
-        <p><strong>The bug.</strong> On a Thursday, <strong>Due Next 4 Weeks</strong> showed only four Thursdays (today and the next three), but its date window runs to 28 days ahead, which is a fifth Thursday. <strong>Future Releases</strong> starts after 28 days, so items on that fifth Thursday (for example 07/01/2027 on 10/12/2026) appeared in neither list. No data was lost. On any other day of the week it did not happen.</p>
-        <p><strong>The fix.</strong> One edit on the <strong>Main</strong> screen, in Studio. Nothing else changes, and it does not affect the tab count, the filters or Future Releases.</p>
-        <ol>
-          <li>Open the <strong>Main</strong> screen, select <span class="kb">HeaderGallery</span> in the Tree view, and open its <strong>Items</strong> property.</li>
-          <li>Find the <span class="kb">"Current",</span> branch. Directly under it, find the first card below. There are other <span class="kb">Sequence(4)</span> lines in this formula (the <span class="kb">"Historic"</span> branch has one), so only change the one under <span class="kb">"Current",</span>.</li>
-          <li>Select exactly that text and replace it with the second card. Keep the indentation tidy, Studio does not mind either way.</li>
-        </ol>
-        <div class="code-card">
-          <div class="code-toolbar">
-            <div class="code-meta">
-              <span>Main - HeaderGallery.Items - FIND this</span>
-              <span class="code-stamp" data-updated="2026-12-10T12:44:27Z">v1 &middot; 10/12/2026 12:44 GMT <span class="code-age"></span></span><span class="code-stamp">Select this text in the formula</span>
-            </div>
-            <button data-copy="pt-qf-find" data-crlf="false" type="button">Copy</button>
-          </div>
-          <details class="code" open><summary>Show the code (4 lines)</summary>
-<pre id="pt-qf-find">ForAll(
-    Sequence(4),
-    {PlannedDate: NextThursday(Value)}
-),</pre>
-          </details>
-        </div>
-        <div class="code-card">
-          <div class="code-toolbar">
-            <div class="code-meta">
-              <span>Main - HeaderGallery.Items - REPLACE it with</span>
-              <span class="code-stamp" data-updated="2026-12-10T12:44:27Z">v1 &middot; 10/12/2026 12:44 GMT <span class="code-age"></span></span><span class="code-stamp">New</span>
-            </div>
-            <button data-copy="pt-qf-replace" data-crlf="false" type="button">Copy</button>
-          </div>
-          <details class="code" open><summary>Show the code (7 lines)</summary>
-<pre id="pt-qf-replace">Filter(
-    ForAll(
-        Sequence(5),
-        {PlannedDate: NextThursday(Value)}
-    ),
-    PlannedDate &lt;= DateAdd(Today(), 28, "Days")
-),</pre>
-          </details>
-        </div>
-        <div class="callout">
-          <strong>What it does.</strong> It builds five Thursdays, then drops any that fall after the 28-day window. On a Thursday you now see five rows (10/12/2026 to 07/01/2027), and on every other day still four. <strong>Check:</strong> on a Thursday, Due Next 4 Weeks lists the fifth Thursday, and Future Releases still starts the week after it.
-        </div>
-        <div class="callout warn">
-          <strong>Not tested in Studio.</strong> This is checked against the Main screen code as saved in the Vault on 25/11/2026 (the Vault had not changed since). It is not yet merged into the Main code block in Step 7, which still shows the old version. After you apply it, re-save the Screen YAML Vault so the page can be updated from the real app.
-        </div>
-      </section>
 
       <section id="list">
         <h2><span class="step">1</span>The stand-down list <label class="done"><input type="checkbox" data-step="list"> Done</label></h2>
@@ -410,12 +359,12 @@
 
       <section id="formulas">
         <h2><span class="step">3</span>App.Formulas <label class="done"><input type="checkbox" data-step="formulas"> Done</label></h2>
-        <p>Select <strong>App</strong> &rarr; <span class="kb">Formulas</span>, replace everything, paste. Three new functions sit just above <span class="kb">RefreshNewsletterPack</span>: <span class="kb">StandDownReason</span>, <span class="kb">FirstOpenThursday</span> and <span class="kb">LoadStandDown</span>. Everything else is as it is in Studio today.</p>
+        <p>Select <strong>App</strong> &rarr; <span class="kb">Formulas</span>, replace everything, paste. Three new functions sit just above <span class="kb">RefreshNewsletterPack</span>: <span class="kb">StandDownReason</span>, <span class="kb">FirstOpenThursday</span> and <span class="kb">LoadStandDown</span>, plus the small <span class="kb">IsReleaseApprover</span> helper. In <span class="kb">RefreshActiveCache</span> the 28-day window is now 27 days (next four Thursdays). Everything else is as it is in Studio today.</p>
         <div class="code-card">
           <div class="code-toolbar">
             <div class="code-meta">
               <span>App - Formulas</span>
-              <span class="code-stamp" data-updated="2026-12-10T10:55:50Z">v3 &middot; 10/12/2026 10:55 GMT <span class="code-age"></span></span><span class="code-stamp">Replace all of it &mdash; changed</span>
+              <span class="code-stamp" data-updated="2026-12-10T12:50:19Z">v4 &middot; 10/12/2026 12:50 GMT <span class="code-age"></span></span><span class="code-stamp">Replace all of it &mdash; changed</span>
             </div>
             <button data-copy="pt-formulas" data-crlf="false" type="button">Copy</button>
           </div>
@@ -479,7 +428,7 @@ RefreshActiveCache(): Boolean = {
         Filter(
             'Policy Proof Tracker',
             'Planned Publish Date' &gt;= Today() &amp;&amp;
-            'Planned Publish Date' &lt;= DateAdd(Today(), 28, "Days")
+            'Planned Publish Date' &lt;= DateAdd(Today(), 27, "Days")
         )
     );
     ClearCollect(
@@ -669,12 +618,12 @@ CleanDocumentUrl(RawUrl: Text): Text = With(
 
       <section id="onstart">
         <h2><span class="step">4</span>App.OnStart <label class="done"><input type="checkbox" data-step="onstart"> Done</label></h2>
-        <p>Select <strong>App</strong> &rarr; <span class="kb">OnStart</span>, replace everything, paste. One new line at the very end: <span class="kb">LoadStandDown()</span>.</p>
+        <p>Select <strong>App</strong> &rarr; <span class="kb">OnStart</span>, replace everything, paste. One new line at the very end: <span class="kb">LoadStandDown()</span>. The 28-day window in the cache refresh is now 27 days (next four Thursdays).</p>
         <div class="code-card">
           <div class="code-toolbar">
             <div class="code-meta">
               <span>App - OnStart</span>
-              <span class="code-stamp" data-updated="2026-11-25T13:28:20Z">v2 &middot; 25/11/2026 13:28 GMT <span class="code-age"></span></span><span class="code-stamp">Replace all of it &mdash; changed</span>
+              <span class="code-stamp" data-updated="2026-12-10T12:50:19Z">v3 &middot; 10/12/2026 12:50 GMT <span class="code-age"></span></span><span class="code-stamp">Replace all of it &mdash; changed</span>
             </div>
             <button data-copy="pt-onstart" data-crlf="false" type="button">Copy</button>
           </div>
@@ -780,7 +729,7 @@ Set(
     Filter(
         'Policy Proof Tracker',
         'Planned Publish Date' &gt;= Today() &amp;&amp;
-        'Planned Publish Date' &lt;= DateAdd(Today(), 28, "Days") &amp;&amp;
+        'Planned Publish Date' &lt;= DateAdd(Today(), 27, "Days") &amp;&amp;
         (varFilterOwner = false || Owner.Email = User().Email)
     )
 );
@@ -4717,12 +4666,15 @@ LoadStandDown()</pre>
 
       <section id="main">
         <h2><span class="step">7</span>Main <label class="done"><input type="checkbox" data-step="main"> Done</label></h2>
-        <p><strong>No change.</strong> Current live code, kept for reference. Only paste if you are rebuilding this screen: add a blank screen named exactly <span class="kb">Main</span>, then paste.</p>
+        <p>In the Tree view delete the <span class="kb">Main</span> screen, add a blank screen named exactly <span class="kb">Main</span>, then paste. Other screens will show red errors for a moment where they navigate to Main. They clear as soon as the new Main is in.</p>
+        <div class="callout">
+          <strong>What changed on this screen:</strong> <strong>Due Next 4 Weeks</strong> now means the next four Thursdays. Its window (the tab count, the list, the refresh button and the Future Releases boundary, eight places) is 27 days instead of 28. On a Thursday the fifth Thursday, for example 07/01/2027 on 10/12/2026, now sits at the top of <strong>Future Releases</strong> instead of falling between the two. On every other day nothing changes. Nothing else on the screen is different. The Historic view's 28 days back is deliberately left alone.
+        </div>
         <div class="code-card">
           <div class="code-toolbar">
             <div class="code-meta">
               <span>Screen - Main</span>
-              <span class="code-stamp" data-updated="2026-11-25T13:14:56Z">v1 &middot; 25/11/2026 13:14 GMT <span class="code-age"></span></span><span class="code-stamp">No change &mdash; live app snapshot</span>
+              <span class="code-stamp" data-updated="2026-12-10T12:50:19Z">v2 &middot; 10/12/2026 12:50 GMT <span class="code-age"></span></span><span class="code-stamp">Replace all of it &mdash; changed</span>
             </div>
             <button data-copy="pt-main" data-crlf="true" type="button">Copy</button>
           </div>
@@ -5043,7 +4995,7 @@ LoadStandDown()</pre>
                                       Filter(
                                       'Policy Proof Tracker',
                                       'Planned Publish Date' &gt;= Today() &amp;&amp;
-                                      'Planned Publish Date' &lt;= DateAdd(Today(), 28, "Days")
+                                      'Planned Publish Date' &lt;= DateAdd(Today(), 27, "Days")
                                       )
                                       )
                                     Font: =Font.'Lato Black'
@@ -5135,7 +5087,7 @@ LoadStandDown()</pre>
                                       =CountRows(
                                           Filter(
                                               'Policy Proof Tracker',
-                                              'Planned Publish Date' &gt; DateAdd(Today(), 28, "Days")
+                                              'Planned Publish Date' &gt; DateAdd(Today(), 27, "Days")
                                           )
                                       )
                                     Font: =Font.'Lato Black'
@@ -5175,7 +5127,7 @@ LoadStandDown()</pre>
                                           colTypeCounts,
                                           Filter(
                                               'Policy Proof Tracker',
-                                              'Planned Publish Date' &gt; DateAdd(Today(), 28, "Days") &amp;&amp;
+                                              'Planned Publish Date' &gt; DateAdd(Today(), 27, "Days") &amp;&amp;
                                               (varFilterOwner = false || Owner.Email = User().Email)
                                           )
                                       );
@@ -5530,7 +5482,7 @@ LoadStandDown()</pre>
                                                       AddColumns(
                                                           Filter(
                                                               'Policy Proof Tracker',
-                                                              'Planned Publish Date' &gt; DateAdd(Today(), 28, "Days") &amp;&amp;
+                                                              'Planned Publish Date' &gt; DateAdd(Today(), 27, "Days") &amp;&amp;
                                                               (varFilterOwner = false || Owner.Email = User().Email) &amp;&amp;
                                                               (IsBlank(varTypeFilter) || varTypeFilter = "" || 'Document Type'.Value = varTypeFilter)
                                                           ),
@@ -6883,8 +6835,8 @@ LoadStandDown()</pre>
                   Filter(
                       'Policy Proof Tracker',
                       (
-                          (varSelectedState = "Current" &amp;&amp; 'Planned Publish Date' &gt;= Today() &amp;&amp; 'Planned Publish Date' &lt;= DateAdd(Today(), 28, "Days")) ||
-                          (varSelectedState = "Future" &amp;&amp; 'Planned Publish Date' &gt; DateAdd(Today(), 28, "Days")) ||
+                          (varSelectedState = "Current" &amp;&amp; 'Planned Publish Date' &gt;= Today() &amp;&amp; 'Planned Publish Date' &lt;= DateAdd(Today(), 27, "Days")) ||
+                          (varSelectedState = "Future" &amp;&amp; 'Planned Publish Date' &gt; DateAdd(Today(), 27, "Days")) ||
                           (varSelectedState = "UnapprovedHistoric" &amp;&amp; 'Planned Publish Date' &lt; Today() &amp;&amp; Published = false) ||
                           (varSelectedState = "Historic" &amp;&amp; 'Planned Publish Date' &gt;= DateAdd(Today(), -varHistoricLimit, "Days") &amp;&amp; 'Planned Publish Date' &lt; Today() &amp;&amp; Published = true)
                       ) &amp;&amp;
@@ -7392,8 +7344,8 @@ LoadStandDown()</pre>
                       Filter(
                           'Policy Proof Tracker',
                           (
-                              (varSelectedState = "Current" &amp;&amp; 'Planned Publish Date' &gt;= Today() &amp;&amp; 'Planned Publish Date' &lt;= DateAdd(Today(), 28, "Days")) ||
-                              (varSelectedState = "Future" &amp;&amp; 'Planned Publish Date' &gt; DateAdd(Today(), 28, "Days")) ||
+                              (varSelectedState = "Current" &amp;&amp; 'Planned Publish Date' &gt;= Today() &amp;&amp; 'Planned Publish Date' &lt;= DateAdd(Today(), 27, "Days")) ||
+                              (varSelectedState = "Future" &amp;&amp; 'Planned Publish Date' &gt; DateAdd(Today(), 27, "Days")) ||
                               (varSelectedState = "UnapprovedHistoric" &amp;&amp; 'Planned Publish Date' &lt; Today() &amp;&amp; 'Planned Publish Date' &gt;= DateAdd(Today(), -14, "Days")) ||
                               (varSelectedState = "Historic" &amp;&amp; 'Planned Publish Date' &gt;= DateAdd(Today(), -varHistoricLimit, "Days") &amp;&amp; 'Planned Publish Date' &lt; Today() &amp;&amp; Published = true)
                           ) &amp;&amp;
@@ -9265,6 +9217,7 @@ LoadStandDown()</pre>
           <li><label><input type="checkbox" data-step="t7"> Set the test row to Active No (or delete it), reopen an item: every Thursday is selectable again.</label></li>
           <li><label><input type="checkbox" data-step="t8"> Delete the test row before you finish.</label></li>
           <li><label><input type="checkbox" data-step="t9"> New item: an amber banner shows under the top bar and Save, Save &amp; Close and Add Document Link are grey. Fill in only the Newsletter Title and the banner now says just Audience. Fill in both and the banner goes and the buttons turn on. Tick <strong>External consultation required</strong> and both the banner and the lock go away.</label></li>
+          <li><label><input type="checkbox" data-step="t15"> <strong>Four Thursdays.</strong> On a Thursday, <strong>Due Next 4 Weeks</strong> shows exactly four Thursdays (today and the next three), and the tab count matches the items listed. The Thursday after those sits at the top of <strong>Future Releases</strong>. On any other day it still shows four Thursdays.</label></li>
           <li><label><input type="checkbox" data-step="t10"> <strong>Approval alert.</strong> Create an item called <span class="kb">TEST alert - delete me</span> for a Thursday well in the future, and tick <strong>External consultation required</strong> so it can never reach the newsletter. Set Approved for Release to <strong>XO</strong> and save. A Teams message arrives from the Flow bot within a few seconds, with the title, approver, release date (DD/MM/YYYY) and who saved it.</label></li>
           <li><label><input type="checkbox" data-step="t11"> Save the same item again without changing anything. No second message. Change XO to ACOS and save. Still no message.</label></li>
           <li><label><input type="checkbox" data-step="t12"> Set it to <strong>Not Yet Approved</strong>, save (no message), then set it to XO and save again. A new message arrives.</label></li>
