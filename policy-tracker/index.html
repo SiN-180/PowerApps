@@ -265,6 +265,7 @@
       <p>Paste, tick off, test.</p>
       <nav>
         <a href="https://powerapps.pages.dev/">Guide library</a>
+        <a href="#quickfix-thursday">Quick fix - Thursday gap (Main)</a>
         <a href="#list">Step 1 - Stand-down list</a>
         <a href="#flow">Step 2 - Approval alert flow</a>
         <a href="#formulas">Step 3 - App.Formulas</a>
@@ -287,10 +288,11 @@
       <div class="topline">
         <span class="pill">Power Apps canvas app</span>
         <span class="pill">Live data: SharePoint</span>
-        <span class="pill">v1.4 &middot; 10/12/2026 10:55 GMT</span>
+        <span class="pill">v1.5 &middot; 10/12/2026 12:44 GMT</span>
       </div>
       <h1>Policy Tracker</h1>
       <p class="lead">Steps and code for the Policy Tracker app. The code on this page is your live app as saved in the Screen YAML Vault on 25/11/2026, plus the changes marked <strong>Changed</strong>.</p>
+      <div class="callout warn"><strong>Update 10/12/2026:</strong> <strong>Quick fix</strong> for the Main screen. On Thursdays the fifth Thursday (for example 07/01/2027) fell between Due Next 4 Weeks and Future Releases and showed in neither. One small edit fixes it. See the Quick fix section below.</div>
       <div class="callout warn"><strong>Update 10/12/2026:</strong> new <strong>approval alert</strong> (Step 2). The moment someone saves an item and its Approved For Release By changes to XO, ACOS, DCOMD or D Commander, the app starts a Power Automate flow and you get a Teams message straight away. It needs a small flow import and one added line of logic in App.Formulas and ViewItem (Steps 3 and 5). No new list column. Not yet tested in your tenant.</div>
       <div class="callout warn"><strong>Update 25/11/2026:</strong> stand-down periods added. You set a start and end date in a SharePoint list and nobody can plan a release on any Thursday in between (both dates included). It changes App.Formulas, App.OnStart and ViewItem (Steps 3 to 5). Nothing else in the app changes.</div>
       <div class="callout warn"><strong>Update 25/11/2026:</strong> the <strong>Newsletter Title and Audience required</strong> rule is now in the ViewItem paste (Step 5). It had been prepared earlier but your live app did not have it yet.</div>
@@ -304,7 +306,7 @@
 <tr><td><span class="kb">App.OnStart</span></td><td>Changed</td><td>One new line at the end</td><td>25/11/2026 13:28 GMT</td></tr>
 <tr><td><span class="kb">ViewItem</span></td><td>Changed</td><td>Stand-down periods, Newsletter Title and Audience required, plus the approval alert call</td><td>10/12/2026 10:55 GMT</td></tr>
 <tr><td><span class="kb">StartScreen</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:14 GMT</td></tr>
-<tr><td><span class="kb">Main</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:14 GMT</td></tr>
+<tr><td><span class="kb">Main</span></td><td>Quick fix</td><td>Thursday gap: one edit to HeaderGallery.Items (Quick fix section). Step 7 block is the 25/11/2026 snapshot without it.</td><td>10/12/2026 12:44 GMT</td></tr>
 <tr><td><span class="kb">Overview</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:15 GMT</td></tr>
 <tr><td><span class="kb">Historic</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:15 GMT</td></tr>
 <tr><td><span class="kb">NewsletterPack</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:15 GMT</td></tr>
@@ -312,6 +314,56 @@
 </table>
         <p><strong>Before you start:</strong> open the app's Details page in make.powerapps.com, go to the Versions tab and note the latest version number, so you can restore it if anything misbehaves.</p>
       </div>
+
+      <section id="quickfix-thursday">
+        <h2>Quick fix: next Thursday missing from the Main screen <label class="done"><input type="checkbox" data-step="qf1"> Done</label></h2>
+        <p><strong>The bug.</strong> On a Thursday, <strong>Due Next 4 Weeks</strong> showed only four Thursdays (today and the next three), but its date window runs to 28 days ahead, which is a fifth Thursday. <strong>Future Releases</strong> starts after 28 days, so items on that fifth Thursday (for example 07/01/2027 on 10/12/2026) appeared in neither list. No data was lost. On any other day of the week it did not happen.</p>
+        <p><strong>The fix.</strong> One edit on the <strong>Main</strong> screen, in Studio. Nothing else changes, and it does not affect the tab count, the filters or Future Releases.</p>
+        <ol>
+          <li>Open the <strong>Main</strong> screen, select <span class="kb">HeaderGallery</span> in the Tree view, and open its <strong>Items</strong> property.</li>
+          <li>Find the <span class="kb">"Current",</span> branch. Directly under it, find the first card below. There are other <span class="kb">Sequence(4)</span> lines in this formula (the <span class="kb">"Historic"</span> branch has one), so only change the one under <span class="kb">"Current",</span>.</li>
+          <li>Select exactly that text and replace it with the second card. Keep the indentation tidy, Studio does not mind either way.</li>
+        </ol>
+        <div class="code-card">
+          <div class="code-toolbar">
+            <div class="code-meta">
+              <span>Main - HeaderGallery.Items - FIND this</span>
+              <span class="code-stamp" data-updated="2026-12-10T12:44:27Z">v1 &middot; 10/12/2026 12:44 GMT <span class="code-age"></span></span><span class="code-stamp">Select this text in the formula</span>
+            </div>
+            <button data-copy="pt-qf-find" data-crlf="false" type="button">Copy</button>
+          </div>
+          <details class="code" open><summary>Show the code (4 lines)</summary>
+<pre id="pt-qf-find">ForAll(
+    Sequence(4),
+    {PlannedDate: NextThursday(Value)}
+),</pre>
+          </details>
+        </div>
+        <div class="code-card">
+          <div class="code-toolbar">
+            <div class="code-meta">
+              <span>Main - HeaderGallery.Items - REPLACE it with</span>
+              <span class="code-stamp" data-updated="2026-12-10T12:44:27Z">v1 &middot; 10/12/2026 12:44 GMT <span class="code-age"></span></span><span class="code-stamp">New</span>
+            </div>
+            <button data-copy="pt-qf-replace" data-crlf="false" type="button">Copy</button>
+          </div>
+          <details class="code" open><summary>Show the code (7 lines)</summary>
+<pre id="pt-qf-replace">Filter(
+    ForAll(
+        Sequence(5),
+        {PlannedDate: NextThursday(Value)}
+    ),
+    PlannedDate &lt;= DateAdd(Today(), 28, "Days")
+),</pre>
+          </details>
+        </div>
+        <div class="callout">
+          <strong>What it does.</strong> It builds five Thursdays, then drops any that fall after the 28-day window. On a Thursday you now see five rows (10/12/2026 to 07/01/2027), and on every other day still four. <strong>Check:</strong> on a Thursday, Due Next 4 Weeks lists the fifth Thursday, and Future Releases still starts the week after it.
+        </div>
+        <div class="callout warn">
+          <strong>Not tested in Studio.</strong> This is checked against the Main screen code as saved in the Vault on 25/11/2026 (the Vault had not changed since). It is not yet merged into the Main code block in Step 7, which still shows the old version. After you apply it, re-save the Screen YAML Vault so the page can be updated from the real app.
+        </div>
+      </section>
 
       <section id="list">
         <h2><span class="step">1</span>The stand-down list <label class="done"><input type="checkbox" data-step="list"> Done</label></h2>
