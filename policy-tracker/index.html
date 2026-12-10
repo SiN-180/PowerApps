@@ -287,11 +287,11 @@
       <div class="topline">
         <span class="pill">Power Apps canvas app</span>
         <span class="pill">Live data: SharePoint</span>
-        <span class="pill">v1.2 &middot; 10/12/2026 10:00 GMT</span>
+        <span class="pill">v1.3 &middot; 10/12/2026 10:10 GMT</span>
       </div>
       <h1>Policy Tracker</h1>
       <p class="lead">Steps and code for the Policy Tracker app. The code on this page is your live app as saved in the Screen YAML Vault on 25/11/2026, plus the changes marked <strong>Changed</strong>.</p>
-      <div class="callout warn"><strong>Update 10/12/2026:</strong> new <strong>approval alert flow</strong> (Step 11). When the boss sets Approved For Release By and saves, you get a Teams message. It is a Power Automate flow built in the browser, so nothing changes in the app.</div>
+      <div class="callout warn"><strong>Update 10/12/2026:</strong> new <strong>approval alert flow</strong> (Step 11). When the boss sets Approved For Release By and saves, you get a Teams message. It is a Power Automate import package, and it needs one new Yes/No column on the list. Nothing changes in the app. Not yet tested in your tenant.</div>
       <div class="callout warn"><strong>Update 25/11/2026:</strong> stand-down periods added. You set a start and end date in a SharePoint list and nobody can plan a release on any Thursday in between (both dates included). It changes App.Formulas, App.OnStart and ViewItem (Steps 2 to 4). Nothing else in the app changes.</div>
       <div class="callout warn"><strong>Update 25/11/2026:</strong> the <strong>Newsletter Title and Audience required</strong> rule is now in the ViewItem paste (Step 4). It had been prepared earlier but your live app did not have it yet.</div>
       <div class="callout warn"><strong>Guide rebuilt 25/11/2026:</strong> the old Fix 1 to 10 list has been cleared out because all of it is live and running. From now on this page holds the complete current code for the app, with a date on every block.</div>
@@ -308,7 +308,7 @@
 <tr><td><span class="kb">Overview</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:15 GMT</td></tr>
 <tr><td><span class="kb">Historic</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:15 GMT</td></tr>
 <tr><td><span class="kb">NewsletterPack</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:15 GMT</td></tr>
-<tr><td><span class="kb">Approval alert flow</span></td><td>New</td><td>Power Automate: Teams message to you when an item is approved for release (Step 11, no app change)</td><td>10/12/2026 10:00 GMT</td></tr>
+<tr><td><span class="kb">Approval alert flow</span></td><td>New</td><td>Power Automate import package: Teams message to you when an item is approved for release (Step 11, new AlertSent column, no app change)</td><td>10/12/2026 10:10 GMT</td></tr>
 </table>
         <p><strong>Before you start:</strong> open the app's Details page in make.powerapps.com, go to the Versions tab and note the latest version number, so you can restore it if anything misbehaves.</p>
       </div>
@@ -9143,14 +9143,48 @@ LoadStandDown()</pre>
 
       <section id="flow">
         <h2><span class="step">11</span>Approval alert flow (Teams) <label class="done"><input type="checkbox" data-step="flow"> Done</label></h2>
-        <p>A Power Automate flow that sends <strong>you</strong>, and only you, a Teams message the moment someone sets <strong>Approved For Release By</strong> to XO, ACOS, DCOMD or D Commander and saves. It does nothing else. This is separate from the app, so there is nothing to paste into Studio.</p>
+        <p>A Power Automate flow that sends <strong>you</strong>, and only you, a Teams message (from the Flow bot) when someone sets <strong>Approved For Release By</strong> to XO, ACOS, DCOMD or D Commander and saves. It does nothing else, and nothing changes in the app. It comes as an import package, like your other flows: <span class="kb">PolicyTracker_ApprovedAlert_flow_import.zip</span>, saved in <span class="kb">C:\Users\Phaderon\Projects\policy-tracker\flows\</span>. Your email address is already set inside that file and is not on this page.</p>
         <div class="callout warn">
-          <strong>Not yet tested in your tenant.</strong> I cannot see or run your flows, and the Power Automate reference pack has nothing on this connector yet, so these steps are from my general knowledge of Power Automate and not copied from your designer. Screens and action names can differ slightly. If something does not match, tell me exactly what you see instead and I will correct this page.
+          <strong>Not yet imported in your tenant.</strong> I built this package by hand, following the layout of your confirmed-working Library Manager package, and checked its structure against that package. That proves it is consistent, not that it imports or runs. Three parts have no precedent in your other packages, so they are the likely places for a hiccup: the <strong>5-minute schedule trigger</strong>, the <strong>Filter array</strong> step, and the <strong>Teams</strong> step. If the import or the first run complains, send me the exact error text and I will fix the package.
         </div>
         <div class="callout">
-          <strong>What counts as "approved".</strong> The flow watches the <span class="kb">Approved For Release By</span> choice (the Approved for Release box on ViewItem), not the Pillar Lead tick box. It fires only when that value <em>changes</em> to one of the four approvers, so later saves of the same item do not message you again. Those four are the same values the Newsletter Pack already uses.
+          <strong>How it works.</strong> Every 5 minutes the flow reads the Policy Proof Tracker items changed in the last 24 hours. For each one that is set to XO, ACOS, DCOMD or D Commander and not yet marked <span class="kb">AlertSent</span>, it first ticks <span class="kb">AlertSent</span>, then sends your Teams message. Ticking first means a failure can never turn into a message every 5 minutes. Each approval alerts once. It does not alert again if the same item is saved later. If you set an item back to Not Yet Approved and approve it again, you will not get a second alert, because <span class="kb">AlertSent</span> stays ticked.
         </div>
-        <h3>Build it</h3>
+        <h3>1. Add one column to the list</h3>
+        <p>In the Policy Proof Tracker list add a column: name exactly <span class="kb">AlertSent</span> (one word), type <strong>Yes/No</strong>, default <strong>No</strong>. Do not add it to the app. It is only for the flow.</p>
+        <h3>2. Check three things the package assumes</h3>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-step="f1"> <strong>Site.</strong> The list lives on <span class="kb">https://modgovuk.sharepoint.com/teams/1598</span>. Open the list: the address bar should start with that. If it does not, tell me the real site.</label></li>
+          <li><label><input type="checkbox" data-step="f2"> <strong>Column names.</strong> Paste this address into a browser tab where you are signed in to SharePoint: <span class="kb">https://modgovuk.sharepoint.com/teams/1598/_api/web/lists/getbytitle('Policy Proof Tracker')/fields?$filter=Hidden eq false and ReadOnlyField eq false&amp;$select=Title,InternalName&amp;$top=100</span>. Find the row for <strong>Approved For Release By</strong>: its InternalName should be <span class="kb">Approved_x0020_For_x0020_Release</span>. Find <strong>Planned Publish Date</strong>: it should be <span class="kb">PublishDate</span>. Those names come from the project's own docs, which may be out of date. If either differs, tell me what you see.</label></li>
+        </ul>
+        <h3>3. Import it</h3>
+        <ol>
+          <li>Go to <span class="kb">make.powerautomate.com</span> &rarr; <strong>My flows</strong> &rarr; <strong>Import</strong> &rarr; <strong>Import Package (Legacy)</strong>, and upload the ZIP.</li>
+          <li>Under <strong>Review Package Content</strong>, the flow should say <strong>Create as new</strong>. Click the <strong>SharePoint</strong> and <strong>Microsoft Teams</strong> connection lines, choose <strong>Select during import</strong>, and pick your own connections (create the Teams one if it is not listed). Then click <strong>Import</strong>.</li>
+          <li>Open the flow from the success message. Check no step has a red warning. Make sure it is <strong>On</strong>.</li>
+        </ol>
+        <h3>4. Test it</h3>
+        <ul class="ticks">
+          <li><label><input type="checkbox" data-step="f3"> <strong>First run warning:</strong> any item set to an approver in the last 24 hours that is not yet alerted will send you one message when the flow first runs. That is expected, not a fault.</label></li>
+          <li><label><input type="checkbox" data-step="f4"> In the app create an item called <span class="kb">TEST flow - delete me</span> planned for a Thursday well in the future, tick <strong>External consultation required</strong> (so it can never reach the newsletter), set Approved for Release to <strong>XO</strong>, and save.</label></li>
+          <li><label><input type="checkbox" data-step="f5"> Within about 5 minutes a Teams message arrives from the Flow bot with the title, approver, release date and who saved it. Check the date reads correctly (DD/MM/YYYY).</label></li>
+          <li><label><input type="checkbox" data-step="f6"> Save the item again. No second message arrives. In the list, <span class="kb">AlertSent</span> is now Yes for that item.</label></li>
+          <li><label><input type="checkbox" data-step="f7"> Delete the test item.</label></li>
+        </ul>
+        <h3>If it does not work</h3>
+        <ul>
+          <li><strong>The import or the flow save fails:</strong> copy the exact error and send it to me.</li>
+          <li><strong>A step has a red warning:</strong> if it is the Teams step, delete it and add <strong>Microsoft Teams: Post message in a chat or channel</strong> by hand: Post as Flow bot, Post in Chat with Flow bot, Recipient your email, and the message text from the fallback below.</li>
+          <li><strong>The first run fails with "field does not exist":</strong> a column name differs. Check step 2 and tell me what the fields address shows.</li>
+          <li><strong>No message:</strong> open the flow's <strong>Run history</strong>. A green run that did nothing means no item matched (check the approver value and that the item was saved in the last 24 hours, and that <span class="kb">AlertSent</span> is not already Yes). A red run shows which step failed.</li>
+          <li><strong>You get repeated messages:</strong> turn the flow off straight away. It means <span class="kb">AlertSent</span> is not being saved. Tell me and I will fix it.</li>
+          <li><strong>Teams is blocked or the Flow bot chat never appears:</strong> your organisation may restrict the Teams connector. Tell me and I will rebuild the package to send an Outlook email to you instead.</li>
+          <li><strong>You hear nothing:</strong> Teams only plays a sound or banner if its notifications are on and Teams is running.</li>
+        </ul>
+        <details class="ref">
+          <summary>Fallback: build it by hand in the designer instead</summary>
+          <p>Only use this if the import does not work. It uses a different method (it watches for the change directly instead of checking every 5 minutes), so it does <strong>not</strong> need the <span class="kb">AlertSent</span> column.</p>
+<h4>Build it by hand</h4>
         <ol>
           <li>Go to <span class="kb">make.powerautomate.com</span> &rarr; <strong>Create</strong> &rarr; <strong>Automated cloud flow</strong>. Name it <span class="kb">Policy Tracker - approved for release alert</span>. Choose the trigger <strong>SharePoint: When an item or a file is modified</strong> and create it.</li>
           <li>On the trigger set <strong>Site Address</strong> to the SharePoint site that holds the Policy Tracker list, and <strong>List Name</strong> to <span class="kb">Policy Proof Tracker</span>.</li>
@@ -9189,22 +9223,7 @@ Open the item: [Link to item]</pre>
         <ol start="6">
           <li>Leave <strong>If no</strong> empty. Click <strong>Save</strong>.</li>
         </ol>
-        <h3>Test it</h3>
-        <ul class="ticks">
-          <li><label><input type="checkbox" data-step="f1"> In the app create an item called <span class="kb">TEST flow - delete me</span>, planned for a Thursday well in the future, and tick <strong>External consultation required</strong> so it can never reach the newsletter. Save it.</label></li>
-          <li><label><input type="checkbox" data-step="f2"> Open it, set Approved for Release to <strong>XO</strong> and save. Within a few minutes a Teams message arrives from the Flow bot with the title, approver, date and link. (This trigger checks every few minutes, so it is not instant.)</label></li>
-          <li><label><input type="checkbox" data-step="f3"> Change something else on the item (for example the remarks) and save. No second message arrives.</label></li>
-          <li><label><input type="checkbox" data-step="f4"> Set it back to <strong>Not Yet Approved</strong> and save. No message arrives.</label></li>
-          <li><label><input type="checkbox" data-step="f5"> Delete the test item.</label></li>
-        </ul>
-        <h3>If it does not work</h3>
-        <ul>
-          <li><strong>No message at all:</strong> open the flow and look at <strong>Run history</strong>. A run that says Succeeded with the condition on "If no" means the approver value did not match. A red run shows which step failed.</li>
-          <li><strong>The "Has Column Changed" field is missing:</strong> make sure Get changes uses the trigger's Trigger Window Start Token as <strong>Since</strong>. If it is still missing, tell me, and I will switch the design to a small Yes/No "alert sent" column instead.</li>
-          <li><strong>Teams is blocked or the Flow bot chat never appears:</strong> your organisation may restrict the Teams connector. Replace step 5 with <strong>Office 365 Outlook: Send an email (V2)</strong> addressed to yourself, using the same message text. Everything else stays the same.</li>
-          <li><strong>You hear nothing:</strong> Teams only plays a sound or banner if its notifications are on and Teams is running. Check the notification settings for the Flow bot chat.</li>
-          <li><strong>Ownership:</strong> the flow runs with your connections, so it stops if your account is removed. Add a colleague as a co-owner if you want it to survive that.</li>
-        </ul>
+                </details>
       </section>
 
       <section id="vault">
