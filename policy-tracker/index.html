@@ -287,7 +287,7 @@
       <div class="topline">
         <span class="pill">Power Apps canvas app</span>
         <span class="pill">Live data: SharePoint</span>
-        <span class="pill">v1.6 &middot; 10/12/2026 12:50 GMT</span>
+        <span class="pill">v1.7 &middot; 17/12/2026 10:14 GMT</span>
       </div>
       <h1>Policy Tracker</h1>
       <p class="lead">Steps and code for the Policy Tracker app. The code on this page is your live app as saved in the Screen YAML Vault on 25/11/2026, plus the changes marked <strong>Changed</strong>.</p>
@@ -301,7 +301,7 @@
         <h2>What is in this build</h2>
         <p>Work down the page and tick each step off. Copy works without opening the code. Steps 1 to 5 and 7 are the ones to do. Steps 6 and 8 to 10 are your current screens, kept here so the page always has the whole app with dates. <strong>You only need to paste them if you are rebuilding a screen.</strong></p>
         <table class="t"><tr><th>Item</th><th>Status</th><th>What</th><th>Last updated</th></tr>
-<tr><td><span class="kb">App.Formulas</span></td><td>Changed</td><td>Three new functions for stand-down periods, a one-line approval helper, and the next-four-Thursdays window</td><td>10/12/2026 12:50 GMT</td></tr>
+<tr><td><span class="kb">App.Formulas</span></td><td>Changed</td><td>Three new functions for stand-down periods, a one-line approval helper, the next-four-Thursdays window, and the AppVersion line (v3.02)</td><td>17/12/2026 10:14 GMT</td></tr>
 <tr><td><span class="kb">App.OnStart</span></td><td>Changed</td><td>One new line at the end, plus the next-four-Thursdays window</td><td>10/12/2026 12:50 GMT</td></tr>
 <tr><td><span class="kb">ViewItem</span></td><td>Changed</td><td>Stand-down periods, Newsletter Title and Audience required, plus the approval alert call</td><td>10/12/2026 10:55 GMT</td></tr>
 <tr><td><span class="kb">StartScreen</span></td><td>No change</td><td>Live app snapshot</td><td>25/11/2026 13:14 GMT</td></tr>
@@ -359,17 +359,18 @@
 
       <section id="formulas">
         <h2><span class="step">3</span>App.Formulas <label class="done"><input type="checkbox" data-step="formulas"> Done</label></h2>
-        <p>Select <strong>App</strong> &rarr; <span class="kb">Formulas</span>, replace everything, paste. Three new functions sit just above <span class="kb">RefreshNewsletterPack</span>: <span class="kb">StandDownReason</span>, <span class="kb">FirstOpenThursday</span> and <span class="kb">LoadStandDown</span>, plus the small <span class="kb">IsReleaseApprover</span> helper. In <span class="kb">RefreshActiveCache</span> the 28-day window is now 27 days (next four Thursdays). Everything else is as it is in Studio today.</p>
+        <p>Select <strong>App</strong> &rarr; <span class="kb">Formulas</span>, replace everything, paste. Three new functions sit just above <span class="kb">RefreshNewsletterPack</span>: <span class="kb">StandDownReason</span>, <span class="kb">FirstOpenThursday</span> and <span class="kb">LoadStandDown</span>, plus the small <span class="kb">IsReleaseApprover</span> helper. In <span class="kb">RefreshActiveCache</span> the 28-day window is now 27 days (next four Thursdays). The first line, <span class="kb">AppVersion = "v3.02";</span>, is the version label shown on the Main screen. Change the number each time the app is updated. If you have already added your own <span class="kb">AppVersion</span> line, this one replaces it, which is intended. Everything else is as it is in Studio today.</p>
         <div class="code-card">
           <div class="code-toolbar">
             <div class="code-meta">
               <span>App - Formulas</span>
-              <span class="code-stamp" data-updated="2026-12-10T12:50:19Z">v4 &middot; 10/12/2026 12:50 GMT <span class="code-age"></span></span><span class="code-stamp">Replace all of it &mdash; changed</span>
+              <span class="code-stamp" data-updated="2026-12-17T10:14:38Z">v5 &middot; 17/12/2026 10:14 GMT <span class="code-age"></span></span><span class="code-stamp">Replace all of it &mdash; changed</span>
             </div>
             <button data-copy="pt-formulas" data-crlf="false" type="button">Copy</button>
           </div>
-          <details class="code"><summary>Show the code (242 lines)</summary>
-<pre id="pt-formulas">GetFileExt(LinkUrl: Text): Text = With(
+          <details class="code"><summary>Show the code (243 lines)</summary>
+<pre id="pt-formulas">AppVersion = "v3.02";
+GetFileExt(LinkUrl: Text): Text = With(
     {FileParamStart: Find("file=", LinkUrl, 1)},
     With(
         {
